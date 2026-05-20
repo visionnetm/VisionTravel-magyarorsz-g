@@ -1,1 +1,546 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
+<title>Olcsó Utazások 2026 | Olcsó Repjegyek, Szállások & Nyaralások</title>
+
+<meta name="description" content="Találd meg a legjobb olcsó utazásokat, repjegyeket és szállásokat egy helyen. Tengerparti nyaralások, városnézések és last minute ajánlatok kedvező áron." />
+
+<meta name="keywords" content="olcsó utazások, olcsó repjegyek, olcsó szállások, booking, nyaralás, utazás akciók, olcsó hotel, last minute utak">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Inter',sans-serif;
+background:#07131f;
+color:white;
+line-height:1.6;
+}
+
+/* HERO */
+
+.hero{
+position:relative;
+height:75vh;
+min-height:520px;
+overflow:hidden;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:20px;
+}
+
+.hero img{
+position:absolute;
+width:100%;
+height:100%;
+object-fit:cover;
+top:0;
+left:0;
+filter:brightness(0.45);
+}
+
+.hero-overlay{
+position:absolute;
+inset:0;
+background:linear-gradient(to bottom, rgba(0,0,0,.2), rgba(7,19,31,.95));
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+max-width:900px;
+}
+
+.hero-badge{
+display:inline-block;
+padding:10px 18px;
+border-radius:999px;
+background:rgba(255,255,255,.12);
+backdrop-filter:blur(8px);
+border:1px solid rgba(255,255,255,.2);
+font-size:14px;
+margin-bottom:22px;
+}
+
+.hero h1{
+font-size:58px;
+font-weight:800;
+line-height:1.1;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:20px;
+color:#d9e4ef;
+max-width:760px;
+margin:auto;
+}
+
+/* TOP BAR */
+
+.topbar{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+z-index:999;
+padding:14px 22px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(7,19,31,.72);
+backdrop-filter:blur(14px);
+border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.logo{
+font-size:22px;
+font-weight:800;
+color:white;
+text-decoration:none;
+}
+
+.logo span{
+color:#56c2ff;
+}
+
+.menu{
+display:flex;
+gap:18px;
+}
+
+.menu a{
+color:#d7e2ee;
+text-decoration:none;
+font-size:15px;
+font-weight:500;
+transition:.2s;
+}
+
+.menu a:hover{
+color:#56c2ff;
+}
+
+/* SECTION */
+
+.section{
+max-width:1300px;
+margin:auto;
+padding:80px 20px;
+}
+
+.section-title{
+font-size:42px;
+font-weight:800;
+margin-bottom:14px;
+text-align:center;
+}
+
+.section-sub{
+color:#9db1c7;
+text-align:center;
+max-width:700px;
+margin:auto;
+margin-bottom:50px;
+font-size:18px;
+}
+
+/* GRID */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:28px;
+}
+
+/* CARD */
+
+.card{
+background:#0d1d2d;
+border-radius:24px;
+overflow:hidden;
+border:1px solid rgba(255,255,255,.06);
+transition:.25s;
+box-shadow:0 10px 40px rgba(0,0,0,.35);
+}
+
+.card:hover{
+transform:translateY(-6px);
+border-color:rgba(86,194,255,.35);
+}
+
+.card-image{
+height:240px;
+overflow:hidden;
+position:relative;
+}
+
+.card-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:.35s;
+}
+
+.card:hover .card-image img{
+transform:scale(1.06);
+}
+
+.price{
+position:absolute;
+top:16px;
+right:16px;
+background:#56c2ff;
+color:#07131f;
+padding:10px 16px;
+border-radius:999px;
+font-size:15px;
+font-weight:800;
+box-shadow:0 4px 16px rgba(86,194,255,.4);
+}
+
+.card-content{
+padding:24px;
+}
+
+.card-content h2{
+font-size:28px;
+margin-bottom:12px;
+}
+
+.card-content p{
+color:#b7c7d8;
+margin-bottom:22px;
+font-size:15px;
+}
+
+.features{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-bottom:24px;
+}
+
+.features span{
+background:rgba(255,255,255,.06);
+padding:8px 12px;
+border-radius:999px;
+font-size:13px;
+color:#d5e3ef;
+}
+
+.btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+width:100%;
+padding:15px;
+border-radius:16px;
+background:#56c2ff;
+color:#07131f;
+font-weight:800;
+text-decoration:none;
+font-size:16px;
+transition:.2s;
+}
+
+.btn:hover{
+transform:scale(1.02);
+background:#7dd0ff;
+}
+
+/* SEO TEXT */
+
+.seo{
+max-width:1000px;
+margin:auto;
+padding:20px;
+color:#bdd0e2;
+font-size:17px;
+line-height:1.9;
+}
+
+.seo h2{
+font-size:34px;
+margin-bottom:20px;
+color:white;
+margin-top:60px;
+}
+
+/* FOOTER */
+
+footer{
+margin-top:80px;
+padding:40px 20px;
+border-top:1px solid rgba(255,255,255,.08);
+text-align:center;
+color:#93a9be;
+background:#06101a;
+}
+
+footer a{
+color:#56c2ff;
+text-decoration:none;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:40px;
+}
+
+.hero p{
+font-size:17px;
+}
+
+.section-title{
+font-size:32px;
+}
+
+.menu{
+display:none;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TOPBAR -->
+
+<div class="topbar">
+
+<a href="#" class="logo">
+Vision<span>Travel</span>
+</a>
+
+<div class="menu">
+<a href="#">Olcsó utak</a>
+<a href="#">Repjegyek</a>
+<a href="#">Szállások</a>
+<a href="#">Booking ajánlatok</a>
+</div>
+
+</div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1600&auto=format&fit=crop" alt="Olcsó utazások">
+
+<div class="hero-overlay"></div>
+
+<div class="hero-content">
+
+<div class="hero-badge">
+✈️ Legjobb olcsó utazások és repjegyek
+</div>
+
+<h1>
+Olcsó Utazások & Last Minute Nyaralások
+</h1>
+
+<p>
+Találd meg a legjobb repjegy és szállás ajánlatokat egy helyen. Tengerparti utak, városnézések és luxus nyaralások kedvező áron.
+</p>
+
+</div>
+
+</section>
+
+<!-- OFFERS -->
+
+<section class="section">
+
+<h2 class="section-title">
+🔥 Legnépszerűbb Utazások
+</h2>
+
+<p class="section-sub">
+Olcsó repjegyek, booking ajánlatok és különleges nyaralások válogatva.
+</p>
+
+<div class="grid">
+
+<!-- CARD -->
+
+<div class="card">
+
+<div class="card-image">
+<img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?q=80&w=1200&auto=format&fit=crop" alt="Maldív-szigetek">
+<div class="price">199€</div>
+</div>
+
+<div class="card-content">
+
+<h2>Maldív-szigetek</h2>
+
+<p>
+Paradicsomi tengerpartok, luxus resortok és kristálytiszta víz. Tökéletes nyaralás kedvező áron.
+</p>
+
+<div class="features">
+<span>Repjegy</span>
+<span>Hotel</span>
+<span>All inclusive</span>
+</div>
+
+<a href="AFFILIATE-LINK-IDE" class="btn">
+🌴 Megnézem az ajánlatot
+</a>
+
+</div>
+</div>
+
+<!-- CARD -->
+
+<div class="card">
+
+<div class="card-image">
+<img src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?q=80&w=1200&auto=format&fit=crop" alt="Dubai">
+<div class="price">149€</div>
+</div>
+
+<div class="card-content">
+
+<h2>Dubai Luxus Városnézés</h2>
+
+<p>
+Modern felhőkarcolók, luxus shopping és fantasztikus strandok egyetlen városban.
+</p>
+
+<div class="features">
+<span>Olcsó repjegy</span>
+<span>5★ hotel</span>
+<span>Booking</span>
+</div>
+
+<a href="AFFILIATE-LINK-IDE" class="btn">
+🏙️ Megnézem az ajánlatot
+</a>
+
+</div>
+</div>
+
+<!-- CARD -->
+
+<div class="card">
+
+<div class="card-image">
+<img src="https://images.unsplash.com/photo-1493558103817-58b2924bce98?q=80&w=1200&auto=format&fit=crop" alt="Santorini">
+<div class="price">119€</div>
+</div>
+
+<div class="card-content">
+
+<h2>Santorini Görögország</h2>
+
+<p>
+Fehér házak, kék kupolák és lenyűgöző naplementék Görögország egyik legszebb szigetén.
+</p>
+
+<div class="features">
+<span>Last minute</span>
+<span>Hotel</span>
+<span>Olcsó utazás</span>
+</div>
+
+<a href="AFFILIATE-LINK-IDE" class="btn">
+🌅 Megnézem az ajánlatot
+</a>
+
+</div>
+</div>
+
+<!-- CARD -->
+
+<div class="card">
+
+<div class="card-image">
+<img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=1200&auto=format&fit=crop" alt="Párizs">
+<div class="price">89€</div>
+</div>
+
+<div class="card-content">
+
+<h2>Párizs City Break</h2>
+
+<p>
+Romantikus utcák, Eiffel-torony és világhírű francia kávézók kedvező áron.
+</p>
+
+<div class="features">
+<span>City break</span>
+<span>Repjegy</span>
+<span>Booking</span>
+</div>
+
+<a href="AFFILIATE-LINK-IDE" class="btn">
+🗼 Megnézem az ajánlatot
+</a>
+
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- SEO CONTENT -->
+
+<section class="seo">
+
+<h2>Olcsó Utazások és Repjegyek 2026</h2>
+
+<p>
+Az olcsó utazások és kedvezményes repjegyek iránt egyre nagyobb az érdeklődés Magyarországon és Európában. Egy jól időzített booking ajánlattal akár több száz eurót is meg lehet spórolni egy nyaralás során. Oldalunk célja, hogy összegyűjtse a legjobb olcsó szállásokat, last minute ajánlatokat és repülőjegy akciókat egy helyre.
+</p>
+
+<p>
+Legyen szó tengerparti nyaralásról, luxus utazásról vagy olcsó city break kirándulásról, itt mindig megtalálhatod a legjobb árakat. A repjegyek és szállások árai folyamatosan változnak, ezért érdemes rendszeresen visszanézni az új ajánlatokért.
+</p>
+
+<h2>Booking és Last Minute Ajánlatok</h2>
+
+<p>
+A booking oldalak és utazási affiliate programok segítségével rengeteg kedvezményes hotel és apartman található világszerte. Sok esetben az utolsó pillanatban foglalható utak a legolcsóbbak, ezért a last minute nyaralások különösen népszerűek.
+</p>
+
+<p>
+Weboldalunk mobilbarát kialakítású, gyors és SEO optimalizált, így könnyen megtalálható a Google keresőben olyan kulcsszavakra, mint olcsó repjegyek, olcsó szállások vagy nyaralás akciók.
+</p>
+
+</section>
+
+<footer>
+
+<p>
+© 2026 VisionTravel — Olcsó utazások és repjegyek
+</p>
+
+<p style="margin-top:10px;">
+Nem hivatalos utazási ajánló oldal affiliate linkekkel.
+</p>
+
+</footer>
+
+</body>
+</html>
